@@ -15,7 +15,7 @@ html {
     /* COULEURS */
     --color-primary: rgb(26, 26, 26);
     --color-secondary: rgb(197, 179, 147);
-    --color-third: rgb(211,30,30);
+    --color-third: rgb(211, 30, 30);
 
     /* POLICES */
     --police-primary: Georgia, 'Times New Roman', Times, serif;
@@ -189,6 +189,7 @@ figcaption {
     width: 100%;
     margin-bottom: -3px;
 }
+
 .illustration2 {
     width: 100%;
     margin-bottom: -3px;
@@ -197,6 +198,8 @@ figcaption {
 .accueil figure {
     width: 25%;
 }
+
+
 
 /* TABLEAU */
 
@@ -1542,6 +1545,7 @@ form p {
         width: 100%;
         margin-top: 60px;
     }
+
     .illustration2 {
         width: 100%;
         margin-top: 0px;
@@ -1574,6 +1578,23 @@ form p {
 
     .button {
         margin-top: 0px;
+    }
+
+    /* Empêche le dépassement horizontal sur mobile */
+    main,
+    .portfolio-section-photos,
+    p,
+    a {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        /* coupe si nécessaire une longue adresse e-mail ou URL */
+        word-break: break-word;
+    }
+
+    @media screen and (max-width: 768px) {
+        .portfolio-section-photos a {
+            font-size: clamp(0.9rem, 4.2vw, 1.15rem);
+        }
     }
 
     /*////////////////////////////MENU BURGER///////////////////////////*/
