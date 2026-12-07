@@ -66,6 +66,54 @@ carousels.forEach(carousel => {
   }
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+  const track = document.getElementById("carrouselTrack");
+  const dotsContainer = document.getElementById("carrouselDots");
+  const prevBtn = document.querySelector(".carrousel-btn.prev");
+  const nextBtn = document.querySelector(".carrousel-btn.next");
+
+  if (!track) return;
+
+  const slides = Array.from(track.children);
+  let currentIndex = 0;
+
+  // Création des points de pagination
+  slides.forEach((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.classList.add("carrousel-dot");
+    dot.setAttribute("aria-label", `Diapositive ${index + 1}`);
+    if (index === 0) dot.classList.add("active");
+    dot.addEventListener("click", () => goToSlide(index));
+    dotsContainer.appendChild(dot);
+  });
+
+  const dots = Array.from(dotsContainer.children);
+
+  function goToSlide(index) {
+    currentIndex = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dots.forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
+  }
+
+  prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+  nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+  // Support du glissement tactile (swipe) sur mobile
+  let startX = 0;
+  track.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+
+  track.addEventListener("touchend", (e) => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      diff > 0 ? goToSlide(currentIndex + 1) : goToSlide(currentIndex - 1);
+    }
+  });
+});
+
+
 
 
 

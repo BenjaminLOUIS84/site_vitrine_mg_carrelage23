@@ -695,6 +695,252 @@ h3 {
 
 }
 
+/* ===== PAGE PRESTATIONS & CARROUSEL ===== */
+.prestations-page {
+  background-color: #1a1a1a;
+  color: #f5f5f5;
+  padding: 40px 20px 60px;
+  min-height: 100vh;
+}
+
+.prestations-intro {
+  max-width: 800px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.prestations-intro h1 {
+  color: #c5b393;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 12px;
+}
+
+.prestations-intro p {
+  color: #e0dcd3;
+  line-height: 1.6;
+}
+
+.carrousel-section {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.carrousel-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(197, 179, 147, 0.35);
+  background-color: #111111;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.carrousel-track {
+  display: flex;
+  transition: transform 0.45s ease-in-out;
+}
+
+.carrousel-slide {
+  min-width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.carrousel-slide img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.carrousel-slide figcaption {
+  padding: 20px 24px;
+  background-color: #1a1a1a;
+  border-top: 2px solid #d31e1e;
+}
+
+.badge-etape {
+  display: inline-block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: #c5b393;
+  color: #1a1a1a;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.badge-etape.badge-fini {
+  background-color: #d31e1e;
+  color: #ffffff;
+}
+
+.carrousel-slide h3 {
+  margin: 4px 0 8px;
+  color: #ffffff;
+  font-size: 1.25rem;
+}
+
+.carrousel-slide figcaption p {
+  margin: 0;
+  color: #d6d2c8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.carrousel-btn {
+  position: absolute;
+  top: 230px;
+  transform: translateY(-50%);
+  z-index: 10;
+  background-color: rgba(26, 26, 26, 0.8);
+  color: #c5b393;
+  border: 1px solid #c5b393;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.carrousel-btn:hover {
+  background-color: #d31e1e;
+  border-color: #d31e1e;
+  color: #ffffff;
+}
+
+.carrousel-btn.prev {
+  left: 14px;
+}
+
+.carrousel-btn.next {
+  right: 14px;
+}
+
+.carrousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.carrousel-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(197, 179, 147, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.carrousel-dot.active {
+  background-color: #d31e1e;
+  transform: scale(1.25);
+}
+
+.prestations-cta {
+  text-align: center;
+  margin-top: 35px;
+}
+
+@media screen and (max-width: 768px) {
+  .carrousel-slide img {
+    height: 360px;
+  }
+
+  .carrousel-btn {
+    top: 180px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ===== CORRECTIFS CARROUSEL & MOBILE PRESTATIONS ===== */
+main.prestations-page {
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 90px; /* évite que le header/menu ne chevauche le titre h1 */
+}
+
+.prestations-intro,
+.carrousel-section,
+.prestations-cta {
+  width: 100%;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.carrousel-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.carrousel-track {
+  display: flex;
+  width: 100%;
+}
+
+.carrousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Force l'empilement vertical dans la légende (annule un éventuel flex horizontal global) */
+.carrousel-slide figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+}
+
+.carrousel-slide figcaption h3,
+.carrousel-slide figcaption p {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.carrousel-dots {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+  main.prestations-page {
+    padding: 70px 14px 40px;
+  }
+
+  .carrousel-slide img {
+    height: 300px;
+  }
+
+  .carrousel-btn {
+    top: 150px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+ 
+
+ 
+
 
 /* PORTFOLIO///////////////////////////////////////////////////////////////////// */
 
@@ -1644,8 +1890,8 @@ form p {
         background-repeat: no-repeat;
         background-position: center;
         transition: ease-in-out 0.5s;
-        padding-top: 90px;
-        padding-bottom: 85px;
+        padding-top: 100px;
+        padding-bottom: 100px;
     }
 
     #menu {
