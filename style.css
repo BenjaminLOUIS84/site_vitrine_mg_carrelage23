@@ -13,12 +13,12 @@ html {
 /* VARIABLES CSS pour changer les couleurs et la police de tout le site */
 :root {
     /* COULEURS */
-    --color-primary: rgb(69, 3, 21);
-    --color-secondary: white;
-    --color-third: #12750d;
+    --color-primary: rgb(26, 26, 26);
+    --color-secondary: rgb(197, 179, 147);
+    --color-third: rgb(211,30,30);
 
     /* POLICES */
-    --police-primary: Verdana, Geneva, Tahoma, sans-serif;
+    --police-primary: Georgia, 'Times New Roman', Times, serif;
 }
 
 #wrapper {
@@ -135,7 +135,7 @@ nav {
 .menu {
     font-size: 1.2em;
     font-weight: bold;
-    padding-top: 40px;
+    padding-top: 0px;
 }
 
 .meal {
@@ -1083,7 +1083,7 @@ form p {
     margin: 20px auto;
 
     /* Design et forme */
-    background: linear-gradient(135deg, #4CAF50, #2E6F40);
+    background: linear-gradient(135deg, var(--color-third), var(--color-primary));
     /* Beau dégradé vert */
     color: #ffffff !important;
     font-family: sans-serif;
