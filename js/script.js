@@ -21,8 +21,13 @@ const languageSelector = document.getElementById('language-selector');
 function traduirePage(langue) {
   document.querySelectorAll('[data-fr]').forEach(element => {
     if (element.dataset[langue]) {
-      element.textContent = element.dataset[langue];
+      if (element.tagName === 'INPUT') {
+        element.value = element.dataset[langue];
+      } else {
+        element.textContent = element.dataset[langue];
+      }
     }
+
   });
 }
 
@@ -63,4 +68,4 @@ carousels.forEach(carousel => {
 
 
 
- 
+
