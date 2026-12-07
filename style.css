@@ -1563,6 +1563,7 @@ form p {
     .sizeM {
         width: 110%;
         padding-bottom: 40px;
+        padding-top: 40px;
     }
 
     .head {
@@ -1635,9 +1636,13 @@ form p {
         display: flex;
         justify-content: center;
         height: max-content;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), var(--color-primary));
+        /* background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), var(--color-primary)); */
         /*Faire apparaitre cet élément*/
-        animation: appear 1s;
+        /* animation: appear 1s; */
+        background-image: url("images/menuPlan.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
         transition: ease-in-out 0.5s;
         padding-top: 90px;
         padding-bottom: 85px;
@@ -1651,6 +1656,7 @@ form p {
 
     #menu a {
         color: white;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
     }
 
 
