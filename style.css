@@ -177,7 +177,7 @@ figcaption {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding-top: 80px;
+    padding-top: 100px;
     padding-bottom: 100px;
     background: var(--color-primary);
     font-family: var(--police-primary);
@@ -1509,6 +1509,7 @@ form p {
         padding-top: 0px;
         padding-bottom: 0px;
         padding: 10px;
+
     }
 
     .accueil figure {
@@ -1629,6 +1630,7 @@ form p {
         width: 30%;
         margin-left: 60px;
         margin-top: 10px;
+        border-radius: 0px;
 
     }
 
