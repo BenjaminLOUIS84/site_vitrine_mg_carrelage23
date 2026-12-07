@@ -1536,8 +1536,13 @@ form p {
 
     .illustration {
         width: 100%;
+        margin-top: 60px;
+    }
+    .illustration2 {
+        width: 100%;
         margin-top: 0px;
     }
+
 
     .container6 {
         height: 50px;
