@@ -5,10 +5,10 @@ function scrollFunction() {
   // On détecte si on est sur la page d'accueil ou une autre page (comme la boutique)
   const estAccueil = document.querySelector('.accueil') !== null;
   // Si c'est l'accueil, on garde ton seuil de 1160px, sinon (boutique) un seuil plus court de 50px suffit
-  const seuilScroll = estAccueil ? 1160 : 50;
+  const seuilScroll = estAccueil ? 160 : 50;
 
   if (document.body.scrollTop > seuilScroll || document.documentElement.scrollTop > seuilScroll) {
-    document.getElementById("wrapper").style.top = "-150px";
+    document.getElementById("wrapper").style.top = "-50px";
   } else {
     document.getElementById("wrapper").style.top = "0";
   }
