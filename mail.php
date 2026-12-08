@@ -1,3 +1,79 @@
+<?php
+// 1. Adresse créée sur ton domaine hébergé chez o2switch (ex: contact@mg-carrelage.fr)
+$expediteurDomaine = 'contact@mgcarrelage23.fr';
+
+// 2. Adresse qui reçoit les demandes de devis
+$destinataire = 'mgcarrelage23@gmail.com';
+
+$resultatHtml = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nom     = trim((string) filter_input(INPUT_POST, 'nom', FILTER_UNSAFE_RAW));
+    $email   = trim((string) filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL));
+    $date    = trim((string) filter_input(INPUT_POST, 'date', FILTER_UNSAFE_RAW));
+    $message = trim((string) filter_input(INPUT_POST, 'message', FILTER_UNSAFE_RAW));
+
+    // Protection contre l'injection d'en-têtes mail
+    $nomClean   = preg_replace('/[\r\n]+/', ' ', $nom);
+    $emailClean = preg_replace('/[\r\n]+/', '', $email);
+    $dateClean  = preg_replace('/[\r\n]+/', ' ', $date);
+
+    if ($nomClean === '' || $message === '' || !filter_var($emailClean, FILTER_VALIDATE_EMAIL)) {
+        $resultatHtml = '
+        <section class="accueil">
+            <h2>Il faut un email, un nom et un message valides pour soumettre le formulaire.</h2><br>
+            <div class="button">
+                <a href="index.html" class="btn-principal">Retour</a>
+            </div>
+        </section>';
+    } else {
+        $sujet = '=?UTF-8?B?' . base64_encode('Nouveau message depuis le site MG Carrelage') . '?=';
+
+        $entetes = [
+            'MIME-Version: 1.0',
+            'Content-Type: text/html; charset=UTF-8',
+            'From: MG Carrelage <' . $expediteurDomaine . '>',
+            'Reply-To: ' . $nomClean . ' <' . $emailClean . '>',
+            'X-Mailer: PHP/' . phpversion(),
+        ];
+
+        $corpsHtml = '
+        <h1>Message envoyé depuis la page Contact</h1>
+        <p>
+            <b>Email : </b>' . htmlspecialchars($emailClean, ENT_QUOTES, 'UTF-8') . '<br>
+            <b>Nom : </b>' . htmlspecialchars($nomClean, ENT_QUOTES, 'UTF-8') . '<br>
+            <b>Date : </b>' . htmlspecialchars($dateClean, ENT_QUOTES, 'UTF-8') . '<br>
+            <b>Message : </b><br>' . nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8')) . '
+        </p>';
+
+        $retour = mail(
+            $destinataire,
+            $sujet,
+            $corpsHtml,
+            implode("\r\n", $entetes),
+            '-f' . $expediteurDomaine
+        );
+
+        if ($retour) {
+            $resultatHtml = '
+            <section class="accueil">
+                <h2>Votre message a bien été envoyé.</h2><br>
+                <div class="button">
+                    <a href="index.html" class="btn-principal">Retour</a>
+                </div>
+            </section>';
+        } else {
+            $resultatHtml = '
+            <section class="accueil">
+                <h2>Une erreur est survenue lors de l\'envoi du message.</h2><br>
+                <div class="button">
+                    <a href="index.html" class="btn-principal">Retour</a>
+                </div>
+            </section>';
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,79 +83,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Envoi d'un message par formulaire</title>
 </head>
-
 <body>
-    <?php
-
-        // Pour filtrer les données et ainsi sécuriser le formulaire
-        // html_entity_decode() Pour gérer les caractères spéciaux
-
-        $postData = $_POST;
-
-        if (!isset($postData['email'])
-            || !filter_var($postData['email'], FILTER_VALIDATE_EMAIL)
-            || empty($postData['nom'])
-            || trim($postData['nom']) === ''
-            || empty($postData['message'])
-            || trim($postData['message']) === ''){
-           
-            echo
-            '<section class="accueil">
-                <h2>Il faut un email, un nom et un message valides pour soumettre le formulaire.</h2><br>
-                <div class="button">
-                        <a href="index.html" class="btn-principal">Retour</a>
-                </div>
-            </section>';
-
-            return;
-        }
-
- 
-        if (isset($_POST['message'])){
-
-            $nom = filter_input(INPUT_POST, 'nom', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-            $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-            $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_FULL_SPECIAL_CHARS, FILTER_VALIDATE_EMAIL);
-            $date = filter_input(INPUT_POST, 'date', FILTER_SANITIZE_FULL_SPECIAL_CHARS, FILTER_VALIDATE_EMAIL);
-               
-            if($nom && $message && $email){
-
-                $entete = 'MIME-Version:1.0' . "\r\n";
-                $entete .= 'Content-type: text/html; charset=utf-8' . "\r\n";
-                $entete .= 'Reply-to' . $email;
-                
-                $message = '<h1>Message envoyé depuis la page Contact</h1>
-                
-                <p>
-                <b>Email : </b>' . $email . '<br>
-                <b>Nom : </b>' .$nom . '<br>
-                <b>Date : </b>' .$date . '<br>
-                <b>Message : </b>' . html_entity_decode($message) . '
-                </p>';
-
-                $retour = mail('mgcarrelage23@gmail.com', 'Envoi depuis la page Contact', $message, $entete);
-                
-                if ($retour)
-                echo 
-                '<section class="accueil">
-                    <h2>Votre message a bien été envoyé.</h2><br>
-                    <div class="button">
-                            <a href="index.html" class="btn-principal">Retour</a>
-                    </div>
-                </section>';
-                
-            }else{
-                echo
-                '<section class="accueil">
-                    <h2>Il faut un email, un nom et un message valides pour soumettre le formulaire.</h2><br>
-                    <div class="button">
-                            <a href="index.html" class="btn-principal">Retour</a>
-                    </div>
-                </section>';
-            }
-
-        }
-    
-    ?>
+<?php
+if ($resultatHtml !== '') {
+    echo $resultatHtml;
+} else {
+    echo '
+    <section class="accueil">
+        <h2>Aucune donnée reçue.</h2><br>
+        <div class="button">
+            <a href="index.html" class="btn-principal">Retour</a>
+        </div>
+    </section>';
+}
+?>
 </body>
 </html>
