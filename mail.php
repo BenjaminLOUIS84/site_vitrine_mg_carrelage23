@@ -7,18 +7,30 @@ $destinataire = 'mgcarrelage23@gmail.com';
 
 $resultatHtml = '';
 
+$pageConfirmation = '
+<section class="accueil">
+    <h2>Votre message a bien été envoyé.</h2><br>
+    <div class="button">
+        <a href="index.html" class="btn-principal">Retour</a>
+    </div>
+</section>';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nom     = trim((string) filter_input(INPUT_POST, 'nom', FILTER_UNSAFE_RAW));
-    $email   = trim((string) filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL));
-    $date    = trim((string) filter_input(INPUT_POST, 'date', FILTER_UNSAFE_RAW));
-    $message = trim((string) filter_input(INPUT_POST, 'message', FILTER_UNSAFE_RAW));
+    $nom      = trim((string) filter_input(INPUT_POST, 'nom', FILTER_UNSAFE_RAW));
+    $email    = trim((string) filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL));
+    $date     = trim((string) filter_input(INPUT_POST, 'date', FILTER_UNSAFE_RAW));
+    $message  = trim((string) filter_input(INPUT_POST, 'message', FILTER_UNSAFE_RAW));
+    $honeypot = trim((string) filter_input(INPUT_POST, 'site_web_secours', FILTER_UNSAFE_RAW));
 
     // Protection contre l'injection d'en-têtes mail
     $nomClean   = preg_replace('/[\r\n]+/', ' ', $nom);
     $emailClean = preg_replace('/[\r\n]+/', '', $email);
     $dateClean  = preg_replace('/[\r\n]+/', ' ', $date);
 
-    if ($nomClean === '' || $message === '' || !filter_var($emailClean, FILTER_VALIDATE_EMAIL)) {
+    // Si le champ piège est rempli : c'est un bot -> on simule un succès sans envoyer de mail
+    if ($honeypot !== '') {
+        $resultatHtml = $pageConfirmation;
+    } elseif ($nomClean === '' || $message === '' || !filter_var($emailClean, FILTER_VALIDATE_EMAIL)) {
         $resultatHtml = '
         <section class="accueil">
             <h2>Il faut un email, un nom et un message valides pour soumettre le formulaire.</h2><br>
@@ -55,13 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($retour) {
-            $resultatHtml = '
-            <section class="accueil">
-                <h2>Votre message a bien été envoyé.</h2><br>
-                <div class="button">
-                    <a href="index.html" class="btn-principal">Retour</a>
-                </div>
-            </section>';
+            $resultatHtml = $pageConfirmation;
         } else {
             $resultatHtml = '
             <section class="accueil">
