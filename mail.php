@@ -18,14 +18,13 @@ $pageConfirmation = '
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom      = trim((string) filter_input(INPUT_POST, 'nom', FILTER_UNSAFE_RAW));
     $email    = trim((string) filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL));
-    $date     = trim((string) filter_input(INPUT_POST, 'date', FILTER_UNSAFE_RAW));
     $message  = trim((string) filter_input(INPUT_POST, 'message', FILTER_UNSAFE_RAW));
     $honeypot = trim((string) filter_input(INPUT_POST, 'site_web_secours', FILTER_UNSAFE_RAW));
 
     // Protection contre l'injection d'en-têtes mail
     $nomClean   = preg_replace('/[\r\n]+/', ' ', $nom);
     $emailClean = preg_replace('/[\r\n]+/', '', $email);
-    $dateClean  = preg_replace('/[\r\n]+/', ' ', $date);
+   
 
     // Si le champ piège est rempli : c'est un bot -> on simule un succès sans envoyer de mail
     if ($honeypot !== '') {
@@ -54,7 +53,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p>
             <b>Email : </b>' . htmlspecialchars($emailClean, ENT_QUOTES, 'UTF-8') . '<br>
             <b>Nom : </b>' . htmlspecialchars($nomClean, ENT_QUOTES, 'UTF-8') . '<br>
-            <b>Date : </b>' . htmlspecialchars($dateClean, ENT_QUOTES, 'UTF-8') . '<br>
             <b>Message : </b><br>' . nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8')) . '
         </p>';
 
